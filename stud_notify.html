@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .toolbar {
+            width: 100%;
+            max-width: 800px;
+            background: #1e3c72;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .toolbar h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .toolbar h1 i {
+            font-size: 28px;
+            color: #ffffff;
+        }
+
+        .notifications-container {
+            width: 100%;
+            max-width: 800px;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .notifications-list {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .notifications-list li {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .notifications-list li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-color: #1e3c72;
+            background: #e8f0fe;
+        }
+
+        .notifications-list li i {
+            font-size: 20px;
+            color: #1e3c72;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f8f9fa;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e3c72;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2a5298;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .toolbar {
+                padding: 20px;
+            }
+
+            .toolbar h1 {
+                font-size: 24px;
+            }
+
+            .notifications-container {
+                padding: 20px;
+            }
+
+            .notifications-list li {
+                padding: 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="toolbar">
+            <h1><i class="fas fa-bell"></i>Notifications</h1>
+        </header>
+
+        <div class="notifications-container">
+            <ul id="notificationsList" class="notifications-list"></ul>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.8.1/firebase-app.js';
+        import { getDatabase, ref, onValue } from 'https://www.gstatic.com/firebasejs/9.8.1/firebase-database.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDIon6APNxwTdbSScGQb2LMA_i01D0Mbso",
+            authDomain: "demo1-46d3e.firebaseapp.com",
+            databaseURL: "https://demo1-46d3e-default-rtdb.firebaseio.com",
+            projectId: "demo1-46d3e",
+            storageBucket: "demo1-46d3e.appspot.com",
+            messagingSenderId: "614982795084",
+            appId: "1:614982795084:web:3ff4f0eaba5f1da2ae19e9",
+            measurementId: "G-60TN878Y5J"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const notificationsReference = ref(database, 'Notifications');
+        const notificationsList = document.getElementById('notificationsList');
+
+        function fetchNotifications() {
+            onValue(notificationsReference, function(snapshot) {
+                notificationsList.innerHTML = '';
+
+                snapshot.forEach(function(childSnapshot) {
+                    const message = childSnapshot.val();
+                    if (message) {
+                        const li = document.createElement('li');
+                        li.innerHTML = `<i class="fas fa-info-circle"></i>${message}`;
+                        notificationsList.appendChild(li);
+                    }
+                });
+            }, function(error) {
+                console.error('Failed to load notifications', error);
+            });
+        }
+
+        window.onload = function() {
+            fetchNotifications();
+        };
+    </script>
+</body>
+</html>

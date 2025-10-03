@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Data</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #e0e0e0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #000000;
+            margin-bottom: 30px;
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #000000;
+            font-size: 16px;
+        }
+
+        input[type="text"],
+        input[type="file"],
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            color: #000000;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        select option {
+            color: black;
+            background-color: white;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #6dd5ed;
+            box-shadow: 0 0 10px rgba(109, 213, 237, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(33, 147, 176, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 147, 176, 0.4);
+        }
+
+        .student-data {
+            margin-top: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .student-data h2 {
+            color: #6dd5ed;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .file-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .file-entry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .file-entry h3 {
+            color: #000000;
+            font-size: 18px;
+        }
+
+        .file-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-actions a {
+            text-decoration: none;
+            color: #6dd5ed;
+            font-size: 16px;
+            padding: 8px 15px;
+            border-radius: 6px;
+            background: rgba(109, 213, 237, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .file-actions a:hover {
+            background: rgba(109, 213, 237, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .delete-btn {
+            padding: 8px 15px;
+            font-size: 14px;
+            background: linear-gradient(135deg, #ff4d4d, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 77, 77, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 60, 114, 0.9);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #2193b0, #6dd5ed);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 15px;
+            }
+
+            .file-entry {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .file-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Data</h1>
+        <form id="profileForm">
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option value="TPO">TPO</option>
+                    <option value="CO">CO</option>
+                    <option value="IT">IT</option>
+                    <option value="EJ">EJ</option>
+                    <option value="CE">CE</option>
+                    <option value="ME">ME</option>
+                    <option value="EE">EE</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="year">Year</label>
+                <input type="text" id="year" placeholder="Enter Year (e.g., 2023-2024)" required>
+            </div>
+            <div class="form-group">
+                <label for="excelFile">Upload Excel File</label>
+                <input type="file" id="excelFile" accept=".xls,.xlsx" required>
+            </div>
+            <button type="submit">Add Excel Sheet</button>
+        </form>
+    
+        <div id="studentData" class="student-data">
+            <!-- Data from Firebase will be displayed here -->
+        </div>
+    </div>
+    
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getDatabase, ref, set, get, remove } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+        import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-storage.js";
+    
+        const firebaseConfig = {
+            apiKey: "AIzaSyDIon6APNxwTdbSScGQb2LMA_i01D0Mbso",
+            authDomain: "demo1-46d3e.firebaseapp.com",
+            databaseURL: "https://demo1-46d3e-default-rtdb.firebaseio.com",
+            projectId: "demo1-46d3e",
+            storageBucket: "demo1-46d3e.appspot.com",
+            messagingSenderId: "614982795084",
+            appId: "1:614982795084:web:3ff4f0eaba5f1da2ae19e9",
+            measurementId: "G-60TN878Y5J"
+        };
+    
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const storage = getStorage(app);
+
+        document.getElementById('profileForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+    
+            const department = document.getElementById('department').value;
+            const year = document.getElementById('year').value;
+            const excelFile = document.getElementById('excelFile').files[0];
+
+            if (!excelFile) {
+                alert('Please upload an Excel file.');
+                return;
+            }
+
+            try {
+                const filePath = `StudentData/${department}/${year}/${excelFile.name}`;
+                const fileRef = storageRef(storage, filePath);
+                await uploadBytes(fileRef, excelFile);
+                const fileURL = await getDownloadURL(fileRef);
+
+                const studentDataRef = ref(database, `StudentData/${department}/${year}`);
+                await set(studentDataRef, {
+                    department,
+                    year,
+                    excelFileURL: fileURL,
+                    filePath
+                });
+
+                alert('Excel file uploaded successfully!');
+                fetchStudentData();
+                document.getElementById('profileForm').reset();
+            } catch (error) {
+                console.error('Error uploading file:', error);
+                alert('Error uploading file. Please try again.');
+            }
+        });
+
+        async function fetchStudentData() {
+            const studentDataRef = ref(database, 'StudentData');
+            try {
+                const snapshot = await get(studentDataRef);
+                if (snapshot.exists()) {
+                    const data = snapshot.val();
+                    let studentDataHTML = '<h2>Uploaded Data:</h2>';
+                    for (const department in data) {
+                        for (const year in data[department]) {
+                            const fileData = data[department][year];
+                            studentDataHTML += `
+                                <div class="file-entry">
+                                    <h3>${department} - ${year}</h3>
+                                    <div class="file-actions">
+                                        <a href="${fileData.excelFileURL}" target="_blank">Download</a>
+                                        <button class="delete-btn" onclick="deleteFile('${fileData.filePath}', '${department}', '${year}')">Delete</button>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    }
+                    document.getElementById('studentData').innerHTML = studentDataHTML;
+                }
+            } catch (error) {
+                console.error('Error fetching student data:', error);
+            }
+        }
+
+        window.deleteFile = async function(filePath, department, year) {
+            try {
+                await deleteObject(storageRef(storage, filePath));
+                await remove(ref(database, `StudentData/${department}/${year}`));
+                alert('File deleted successfully.');
+                fetchStudentData();
+            } catch (error) {
+                alert('Error deleting file.');
+            }
+        };
+
+        fetchStudentData();
+    </script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Opportunities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+
+        header {
+            background: #1e3c72;
+            padding: 25px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffffff;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .list-container {
+            max-height: 600px;
+            overflow-y: auto;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 10px;
+        }
+
+        .list-item {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .list-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background: #e8f0fe;
+            border-color: #1e3c72;
+        }
+
+        .list-item h2 {
+            font-size: 24px;
+            margin: 0 0 15px;
+            color: #1e3c72;
+        }
+
+        .list-item p {
+            margin: 10px 0;
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .list-item p strong {
+            color: #1e3c72;
+            font-weight: 600;
+        }
+
+        .apply-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #2193b0, #6dd5ed);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(33, 147, 176, 0.3);
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 147, 176, 0.4);
+        }
+
+        .apply-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .dialog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .dialog {
+            background: rgba(30, 60, 114, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dialog h3 {
+            color: #6dd5ed;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .dialog input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .dialog input:focus {
+            outline: none;
+            border-color: #6dd5ed;
+            box-shadow: 0 0 10px rgba(109, 213, 237, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .dialog input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .dialog button {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #2193b0, #6dd5ed);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(33, 147, 176, 0.3);
+        }
+
+        .dialog button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 147, 176, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f8f9fa;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e3c72;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2a5298;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            header {
+                padding: 20px;
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .list-item {
+                padding: 20px;
+            }
+
+            .list-item h2 {
+                font-size: 20px;
+            }
+
+            .dialog {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>Available Opportunities</header>
+    <div class="card">
+        <div class="list-container" id="opportunities-list"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.2/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.17.2/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDIon6APNxwTdbSScGQb2LMA_i01D0Mbso",
+            authDomain: "demo1-46d3e.firebaseapp.com",
+            databaseURL: "https://demo1-46d3e-default-rtdb.firebaseio.com",
+            projectId: "demo1-46d3e",
+            storageBucket: "demo1-46d3e.appspot.com",
+            messagingSenderId: "614982795084",
+            appId: "1:614982795084:web:3ff4f0eaba5f1da2ae19e9",
+            measurementId: "G-60TN878Y5J"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // DOM Elements
+        const opportunitiesList = document.getElementById("opportunities-list");
+
+        // Load opportunities from Firebase
+        const companiesRef = ref(database, "Companies");
+        onValue(companiesRef, (snapshot) => {
+            opportunitiesList.innerHTML = "";
+            snapshot.forEach((childSnapshot) => {
+                const company = childSnapshot.val();
+                const listItem = document.createElement("div");
+                listItem.className = "list-item";
+                listItem.innerHTML = `
+                    <h2>${company.companyName}</h2>
+                    <p><strong>Description:</strong> ${company.description}</p>
+                    <p><strong>Average Package:</strong> ${company.averagePackage}</p>
+                    <p><strong>Higher Package:</strong> ${company.higherPackage}</p>
+                    <p><strong>Lower Package:</strong> ${company.lowerPackage}</p>
+                    <p><strong>Criteria:</strong> ${company.companyCriteria}</p>
+                    <p><strong>Department:</strong> ${company.department}</p>
+                `;
+                opportunitiesList.appendChild(listItem);
+            });
+        });
+    </script>
+</body>
+</html>

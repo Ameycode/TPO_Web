@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification System</title>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        header {
+            background: #1e3c72;
+            color: white;
+        }
+
+        .container {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .notification-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            width: 100%;
+            padding: 30px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 20px;
+            background: #ffffff;
+            color: #000000;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #6dd5ed;
+            box-shadow: 0 0 10px rgba(109, 213, 237, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .input-field::placeholder {
+            color: #666666;
+        }
+
+        .send-btn {
+            background: #1e3c72;
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(33, 147, 176, 0.3);
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 147, 176, 0.4);
+        }
+
+        .notification-list {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .notification-item {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #000000;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .notification-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            background: #e8f0fe;
+        }
+
+        .notification-item .delete-btn {
+            background: linear-gradient(135deg, #ff4d4d, #cc0000);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .notification-item .delete-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 77, 77, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 60, 114, 0.9);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #2193b0, #6dd5ed);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            header {
+                padding: 20px;
+                font-size: 24px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .notification-card,
+            .notification-list {
+                padding: 20px;
+            }
+
+            .notification-item {
+                padding: 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Input Area for Notifications -->
+        <div class="notification-card">
+            <input type="text" id="notificationMessage" class="input-field" placeholder="Enter notification message" />
+            <button id="sendNotification" class="send-btn">Send Notification</button>
+        </div>
+
+        <!-- Notifications List -->
+        <div class="notification-list" id="notificationList">
+            <!-- Notifications will be listed here -->
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js';
+        import { getDatabase, ref, set, get, remove } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-database.js';
+    
+        const firebaseConfig = {
+            apiKey: "AIzaSyDIon6APNxwTdbSScGQb2LMA_i01D0Mbso",
+            authDomain: "demo1-46d3e.firebaseapp.com",
+            databaseURL: "https://demo1-46d3e-default-rtdb.firebaseio.com",
+            projectId: "demo1-46d3e",
+            storageBucket: "demo1-46d3e.appspot.com",
+            messagingSenderId: "614982795084",
+            appId: "1:614982795084:web:3ff4f0eaba5f1da2ae19e9",
+            measurementId: "G-60TN878Y5J"
+        };
+    
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const notificationsRef = ref(database, 'Notifications');
+    
+        // Load notifications
+        function loadNotifications() {
+            get(notificationsRef).then((snapshot) => {
+                const notificationList = document.getElementById('notificationList');
+                notificationList.innerHTML = '';
+                if (snapshot.exists()) {
+                    snapshot.forEach((childSnapshot) => {
+                        const message = childSnapshot.val();
+                        const notificationId = childSnapshot.key;
+                        const notificationItem = document.createElement('div');
+                        notificationItem.className = 'notification-item';
+                        notificationItem.innerHTML = `
+                            <span>${message}</span>
+                            <button class="delete-btn" data-id="${notificationId}">
+                                Delete
+                            </button>
+                        `;
+                        notificationList.appendChild(notificationItem);
+                    });
+
+                    // Add event listeners for delete buttons
+                    document.querySelectorAll('.delete-btn').forEach(button => {
+                        button.addEventListener('click', (e) => {
+                            const notificationId = e.target.getAttribute('data-id');
+                            deleteNotification(notificationId);
+                        });
+                    });
+                } else {
+                    notificationList.innerHTML = '<div class="notification-item">No notifications available</div>';
+                }
+            }).catch((error) => {
+                console.error('Error fetching data:', error);
+                alert('Failed to load notifications: ' + error.message);
+            });
+        }
+    
+        // Delete notification
+        function deleteNotification(notificationId) {
+            const notificationRef = ref(database, `Notifications/${notificationId}`);
+            remove(notificationRef)
+                .then(() => {
+                    loadNotifications(); // Reload the notifications after deletion
+                })
+                .catch((error) => {
+                    console.error('Error deleting notification:', error);
+                    alert('Failed to delete notification: ' + error.message);
+                });
+        }
+    
+        // Send new notification
+        document.getElementById('sendNotification').addEventListener('click', () => {
+            const message = document.getElementById('notificationMessage').value.trim();
+            if (message) {
+                const newNotificationRef = ref(database, 'Notifications/' + Date.now());
+                set(newNotificationRef, message).then(() => {
+                    document.getElementById('notificationMessage').value = '';
+                    loadNotifications();
+                }).catch((error) => {
+                    alert('Failed to send notification: ' + error.message);
+                });
+            } else {
+                alert('Please enter a notification message');
+            }
+        });
+    
+        // Initial call to load notifications
+        loadNotifications();
+    </script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Opportunities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        header {
+            background: #1e3c72;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 350px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card .icon-container {
+            width: 100%;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .card .icon-container i {
+            font-size: 40px;
+            color: #1e3c72;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .card button {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(33, 147, 176, 0.3);
+        }
+
+        .card button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(33, 147, 176, 0.4);
+        }
+
+        .opportunity-list {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        .opportunity-list h2 {
+            color: #000000;
+            font-size: 28px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .opportunity-list ul {
+            list-style: none;
+        }
+
+        .opportunity-list li {
+            background: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+            color: #000000;
+        }
+
+        .opportunity-list li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: #e8f0fe;
+        }
+
+        .opportunity-list h2 {
+            color: #1e3c72;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .opportunity-list p {
+            margin: 10px 0;
+            color: #000000;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .opportunity-list strong {
+            color: #1e3c72;
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 60, 114, 0.9);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #2193b0, #6dd5ed);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .card {
+                max-width: 100%;
+                padding: 20px;
+            }
+
+            .opportunity-list {
+                padding: 20px;
+            }
+
+            .opportunity-list li {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Company Opportunities</h1>
+    </header>
+
+    <div class="card">
+        <div class="icon-container">
+            <i class="fas fa-briefcase"></i>
+        </div>
+        <button onclick="window.location.href = 'add_opportunity.html';">Add Opportunity</button>
+    </div>
+
+    <div class="opportunity-list">
+        <h2>Available Opportunities</h2>
+        <ul id="opportunityList">
+            <!-- Opportunities will be loaded dynamically -->
+        </ul>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+        import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDIon6APNxwTdbSScGQb2LMA_i01D0Mbso",
+            authDomain: "demo1-46d3e.firebaseapp.com",
+            databaseURL: "https://demo1-46d3e-default-rtdb.firebaseio.com",
+            projectId: "demo1-46d3e",
+            storageBucket: "demo1-46d3e.appspot.com",
+            messagingSenderId: "614982795084",
+            appId: "1:614982795084:web:3ff4f0eaba5f1da2ae19e9",
+            measurementId: "G-60TN878Y5J"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        function loadOpportunities() {
+            const opportunityList = document.getElementById('opportunityList');
+            opportunityList.innerHTML = '';
+
+            const opportunitiesRef = ref(database, 'Companies');
+            get(opportunitiesRef).then((snapshot) => {
+                if (snapshot.exists()) {
+                    const opportunities = snapshot.val();
+                    for (const id in opportunities) {
+                        const opportunity = opportunities[id];
+                        const listItem = document.createElement('li');
+                        listItem.innerHTML = `
+                            <h2>${opportunity.companyName}</h2>
+                            <p><strong>Description:</strong> ${opportunity.description}</p>
+                            <p><strong>Average Package:</strong> ${opportunity.averagePackage}</p>
+                            <p><strong>Higher Package:</strong> ${opportunity.higherPackage}</p>
+                            <p><strong>Lower Package:</strong> ${opportunity.lowerPackage}</p>
+                            <p><strong>Criteria:</strong> ${opportunity.companyCriteria}</p>
+                            <p><strong>Department:</strong> ${opportunity.department}</p>
+                        `;
+                        opportunityList.appendChild(listItem);
+                    }
+                } else {
+                    opportunityList.innerHTML = '<li>No opportunities available at the moment.</li>';
+                }
+            }).catch((error) => {
+                console.error(error);
+            });
+        }
+
+        window.onload = loadOpportunities;
+    </script>
+</body>
+</html>

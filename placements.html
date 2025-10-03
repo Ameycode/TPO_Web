@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Placement Data</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #000000;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        input[type="number"],
+        input[type="file"] {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            background: #ffffff;
+            color: #000000;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #6dd5ed;
+            box-shadow: 0 0 10px rgba(109, 213, 237, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        input[type="number"]::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        button {
+            background: #1e3c72;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(33, 147, 176, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 147, 176, 0.4);
+        }
+
+        .file-list {
+            margin-top: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .file-list h2 {
+            color: #000000;
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .file-item {
+            background: #ffffff;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #000000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .file-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            background: #e8f0fe;
+        }
+
+        .file-item .delete {
+            color: #ff4d4d;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: rgba(255, 77, 77, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .file-item .delete:hover {
+            background: rgba(255, 77, 77, 0.2);
+        }
+
+        .loading {
+            display: none;
+            color: #6dd5ed;
+            margin: 20px 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 60, 114, 0.9);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #2193b0, #6dd5ed);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            input[type="number"],
+            input[type="file"],
+            button {
+                width: 100%;
+            }
+
+            .file-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Final Placement Data</h1>
+        <div class="input-group">
+            <input type="number" id="yearInput" placeholder="Enter Year (e.g., 2025)">
+            <button id="loadFilesBtn">Load Files</button>
+            <input type="file" id="fileInput" accept=".xls,.xlsx">
+            <button id="uploadFileBtn">Upload Excel File</button>
+        </div>
+        <div class="loading">Uploading...</div>
+        <div class="file-list" id="fileList"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.2/firebase-app.js";
+        import { getDatabase, ref, set, push, remove, get } from "https://www.gstatic.com/firebasejs/9.17.2/firebase-database.js";
+        import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/9.17.2/firebase-storage.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDIon6APNxwTdbSScGQb2LMA_i01D0Mbso",
+            authDomain: "demo1-46d3e.firebaseapp.com",
+            databaseURL: "https://demo1-46d3e-default-rtdb.firebaseio.com",
+            projectId: "demo1-46d3e",
+            storageBucket: "demo1-46d3e.appspot.com",
+            messagingSenderId: "614982795084",
+            appId: "1:614982795084:web:3ff4f0eaba5f1da2ae19e9",
+            measurementId: "G-60TN878Y5J"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const storage = getStorage(app);
+
+        async function uploadFile() {
+            const yearInput = document.getElementById("yearInput").value.trim();
+            const fileInput = document.getElementById("fileInput");
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("Please select a file.");
+                return;
+            }
+            if (!yearInput) {
+                alert("Please enter a valid year.");
+                return;
+            }
+
+            document.querySelector(".loading").style.display = "block";
+
+            const filePath = `FinalPlacement/${yearInput}/${file.name}`;
+            const fileStorageRef = storageRef(storage, filePath);
+
+            try {
+                await uploadBytes(fileStorageRef, file);
+                const fileURL = await getDownloadURL(fileStorageRef);
+
+                const fileRef = push(ref(database, `FinalPlacement/${yearInput}`));
+                await set(fileRef, { fileName: file.name, fileURL });
+
+                alert("File uploaded successfully!");
+                loadFiles(yearInput);
+            } catch (error) {
+                alert("Error uploading file: " + error.message);
+            } finally {
+                document.querySelector(".loading").style.display = "none";
+            }
+        }
+
+        function loadFiles(year) {
+            const fileList = document.getElementById("fileList");
+            fileList.innerHTML = "<h2>Uploaded Files:</h2>";
+
+            if (!year) return;
+
+            const filesRef = ref(database, `FinalPlacement/${year}`);
+            get(filesRef).then((snapshot) => {
+                if (!snapshot.exists()) return;
+
+                const files = snapshot.val();
+                Object.keys(files).forEach((key) => {
+                    const fileData = files[key];
+                    const fileItem = document.createElement("div");
+                    fileItem.classList.add("file-item");
+                    fileItem.textContent = fileData.fileName;
+
+                    const deleteButton = document.createElement("span");
+                    deleteButton.classList.add("delete");
+                    deleteButton.textContent = "Delete";
+                    deleteButton.onclick = () => deleteFile(year, key, fileData.fileName);
+
+                    fileItem.appendChild(deleteButton);
+                    fileItem.onclick = () => downloadExcel(fileData.fileURL);
+                    fileList.appendChild(fileItem);
+                });
+            });
+        }
+
+        function deleteFile(year, fileKey, fileName) {
+            if (confirm("Are you sure you want to delete this file?")) {
+                const fileRef = ref(database, `FinalPlacement/${year}/${fileKey}`);
+                const fileStorageRef = storageRef(storage, `FinalPlacement/${year}/${fileName}`);
+
+                deleteObject(fileStorageRef).then(() => {
+                    remove(fileRef).then(() => {
+                        alert("File deleted successfully!");
+                        loadFiles(year);
+                    }).catch((error) => console.error("Error deleting file from Database:", error));
+                }).catch((error) => console.error("Error deleting file from Storage:", error));
+            }
+        }
+
+        function downloadExcel(fileURL) {
+            const a = document.createElement("a");
+            a.href = fileURL;
+            a.download = fileURL.split("/").pop();
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        document.getElementById("uploadFileBtn").addEventListener("click", uploadFile);
+        document.getElementById("loadFilesBtn").addEventListener("click", () => {
+            const year = document.getElementById("yearInput").value.trim();
+            loadFiles(year);
+        });
+    </script>
+</body>
+</html>
